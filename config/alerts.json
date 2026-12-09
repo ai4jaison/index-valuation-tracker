@@ -1,0 +1,5 @@
+[
+  {"active": true, "index": "Nifty 50", "metric": "P/E", "condition": "BELOW_AVG_5Y"},
+  {"active": true, "index": "Nifty 50", "metric": "P/E", "condition": "PCTL_AT_OR_BELOW", "threshold": 10},
+  {"active": true, "index": "Nifty Midcap 150", "metric": "P/B", "condition": "PCTL_AT_OR_ABOVE", "threshold": 90}
+]

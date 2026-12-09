@@ -1,0 +1,17 @@
+{
+  "zones": [10, 40, 60, 90],
+  "zones_help": "Percentile cut-offs: <=1st cheap, <=2nd below average, <=3rd around average, <=4th above average, above = expensive",
+  "stats_basis": "FULL",
+  "stats_basis_help": "FULL = all history, SINCE_METHOD_CHANGE = NSE P/E zones use only data after method_change_date",
+  "method_change_date": "2021-03-31",
+  "pe_range": [0.5, 300],
+  "pb_range": [0.05, 60],
+  "conflict_tolerance_pct": 1,
+  "jump_flag_pct": 15,
+  "min_observations_for_zone": 250,
+  "lookback_days": 10,
+  "backfill_start_max": "1999-01-01",
+  "ni_chunk_days": 1825,
+  "request_delay_seconds": 1.0,
+  "request_timeout_seconds": 25
+}

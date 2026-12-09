@@ -1,0 +1,397 @@
+[
+ {
+  "enabled": true,
+  "name": "Nifty 50",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty 50"
+  ],
+  "api_names": [
+   "NIFTY 50"
+  ],
+  "button": true,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Next 50",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty Next 50"
+  ],
+  "api_names": [
+   "NIFTY NEXT 50"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty 100",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty 100"
+  ],
+  "api_names": [
+   "NIFTY 100"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty 200",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty 200"
+  ],
+  "api_names": [
+   "NIFTY 200"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty 500",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty 500"
+  ],
+  "api_names": [
+   "NIFTY 500"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Midcap 50",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty Midcap 50"
+  ],
+  "api_names": [
+   "NIFTY MIDCAP 50"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Midcap 100",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty Midcap 100",
+   "NIFTY Midcap 100"
+  ],
+  "api_names": [
+   "NIFTY MIDCAP 100",
+   "NIFTY FREE MIDCAP 100"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Midcap 150",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty Midcap 150"
+  ],
+  "api_names": [
+   "NIFTY MIDCAP 150"
+  ],
+  "button": true,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Smallcap 50",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty Smallcap 50"
+  ],
+  "api_names": [
+   "NIFTY SMLCAP 50",
+   "NIFTY SMALLCAP 50"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Smallcap 100",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty Smallcap 100"
+  ],
+  "api_names": [
+   "NIFTY SMLCAP 100",
+   "NIFTY SMALLCAP 100",
+   "NIFTY FREE SMALLCAP 100"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Smallcap 250",
+  "exchange": "NSE",
+  "category": "Broad",
+  "daily_names": [
+   "Nifty Smallcap 250"
+  ],
+  "api_names": [
+   "NIFTY SMLCAP 250",
+   "NIFTY SMALLCAP 250"
+  ],
+  "button": true,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Bank",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Bank"
+  ],
+  "api_names": [
+   "NIFTY BANK"
+  ],
+  "button": true,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Financial Services",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Financial Services",
+   "Nifty Fin Service"
+  ],
+  "api_names": [
+   "NIFTY FINANCIAL SERVICES",
+   "NIFTY FIN SERVICE"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty IT",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty IT"
+  ],
+  "api_names": [
+   "NIFTY IT"
+  ],
+  "button": true,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Auto",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Auto"
+  ],
+  "api_names": [
+   "NIFTY AUTO"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Pharma",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Pharma"
+  ],
+  "api_names": [
+   "NIFTY PHARMA"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty FMCG",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty FMCG"
+  ],
+  "api_names": [
+   "NIFTY FMCG"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Metal",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Metal"
+  ],
+  "api_names": [
+   "NIFTY METAL"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Realty",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Realty"
+  ],
+  "api_names": [
+   "NIFTY REALTY"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Energy",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Energy"
+  ],
+  "api_names": [
+   "NIFTY ENERGY"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Infrastructure",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Infrastructure",
+   "Nifty Infra"
+  ],
+  "api_names": [
+   "NIFTY INFRA",
+   "NIFTY INFRASTRUCTURE"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty PSU Bank",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty PSU Bank"
+  ],
+  "api_names": [
+   "NIFTY PSU BANK"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Private Bank",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Private Bank",
+   "Nifty Pvt Bank"
+  ],
+  "api_names": [
+   "NIFTY PRIVATE BANK",
+   "NIFTY PVT BANK"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Healthcare",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Healthcare Index",
+   "Nifty Healthcare"
+  ],
+  "api_names": [
+   "NIFTY HEALTHCARE INDEX",
+   "NIFTY HEALTHCARE"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Nifty Consumer Durables",
+  "exchange": "NSE",
+  "category": "Sectoral",
+  "daily_names": [
+   "Nifty Consumer Durables"
+  ],
+  "api_names": [
+   "NIFTY CONSUMER DURABLES",
+   "NIFTY CONSR DURBL"
+  ],
+  "button": false,
+  "notes": ""
+ },
+ {
+  "enabled": true,
+  "name": "Sensex",
+  "exchange": "BSE",
+  "category": "Broad",
+  "daily_names": [],
+  "api_names": [],
+  "button": true,
+  "notes": "No verified free automated P/E history feed. Import BSE CSV via Import sheet (source MANUAL_BSE)."
+ },
+ {
+  "enabled": true,
+  "name": "BSE 100",
+  "exchange": "BSE",
+  "category": "Broad",
+  "daily_names": [],
+  "api_names": [],
+  "button": false,
+  "notes": "Manual import from BSE (MANUAL_BSE)."
+ },
+ {
+  "enabled": true,
+  "name": "BSE 500",
+  "exchange": "BSE",
+  "category": "Broad",
+  "daily_names": [],
+  "api_names": [],
+  "button": false,
+  "notes": "Manual import from BSE (MANUAL_BSE)."
+ }
+]

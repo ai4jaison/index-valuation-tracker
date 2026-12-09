@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Index Valuation Tracker</title>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+<style>
+  :root {
+    --surface: #ffffff; --page: #f6f7f9; --border: #e3e6ea;
+    --text: #191919; --text2: #666666; --muted: #8a8f96;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+    --band: #9aa1a9; --avg: #3c4043;
+    --cheap: #1b7f3b; --below: #5fa86f; --around: #7d828a; --above: #d9822b; --exp: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--page); }
+  header { padding: 16px 20px 8px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  h1 { font-size: 20px; margin: 0; }
+  .meta { color: var(--text2); font-size: 12px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 20px; }
+  select, button, input { font: inherit; }
+  select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; min-width: 220px; }
+  .chip { padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; background: #fff; cursor: pointer; color: var(--text); }
+  .chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; }
+  .seg button.on { background: #e8eef8; font-weight: 600; }
+  .lbl { color: var(--text2); font-size: 12px; margin-left: 6px; }
+  main { padding: 8px 20px 40px; }
+  .alerts { margin: 0 20px; padding: 8px 12px; background: #fff4e0; border: 1px solid #f2d39b; border-radius: 8px; display: none; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 4px; font-size: 13px; color: var(--text2); font-weight: 600; }
+  .big { font-size: 30px; font-weight: 650; letter-spacing: -0.5px; }
+  .zone { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .zone::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .85; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 13px; margin-top: 8px; }
+  .kv span:nth-child(odd) { color: var(--text2); }
+  .kv span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .panel h2 { font-size: 15px; margin: 0 0 2px; }
+  .sub { color: var(--text2); font-size: 12px; margin-bottom: 4px; }
+  .chart { width: 100%; height: 360px; }
+  .note { color: var(--muted); font-size: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; max-height: 120px; overflow: auto; padding: 6px 0; }
+  .checks label { white-space: nowrap; font-size: 13px; }
+  .hidden { display: none !important; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #eef2f7; color: var(--text2); margin-left: 4px; }
+  #loading { padding: 40px; text-align: center; color: var(--text2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Indian Index Valuation Tracker</h1>
+  <div class="meta" id="meta">Loading…</div>
+</header>
+<div class="alerts" id="alerts"></div>
+
+<div class="bar">
+  <div class="seg" id="viewSeg">
+    <button data-v="single" class="on">Single index</button>
+    <button data-v="compare">Compare indices</button>
+  </div>
+  <span class="lbl">Period</span>
+  <div class="seg" id="periodSeg">
+    <button data-p="1">1Y</button><button data-p="3">3Y</button><button data-p="5" class="on">5Y</button><button data-p="10">10Y</button><button data-p="0">Max</button>
+  </div>
+  <span class="lbl">Bands</span>
+  <div class="seg" id="bandSeg">
+    <button data-b="1" class="on">±1 SD</button><button data-b="2">±1 & ±2 SD</button><button data-b="0">None</button>
+  </div>
+</div>
+
+<div id="single">
+  <div class="bar">
+    <select id="indexSel" aria-label="Select index"></select>
+    <span id="quick"></span>
+  </div>
+  <main>
+    <div id="loading">Loading data…</div>
+    <div class="cards" id="cards"></div>
+    <div class="panel">
+      <h2 id="peTitle">P/E</h2><div class="sub" id="peSub"></div>
+      <div class="chart" id="peChart"></div>
+    </div>
+    <div class="panel">
+      <h2 id="pbTitle">P/B</h2><div class="sub" id="pbSub"></div>
+      <div class="chart" id="pbChart"></div>
+    </div>
+    <div class="panel">
+      <h2>Combined view: P/E and P/B on one scale</h2>
+      <div class="sub">Each line is divided by its own average over the selected period (100 = period average), so both fit one axis without a second scale.</div>
+      <div class="chart" id="comboChart" style="height:300px"></div>
+    </div>
+    <div class="panel">
+      <h2>Full-history statistics</h2>
+      <div class="sub">All stored daily observations. Zone thresholds are editable in config/settings.json on your PC. Percentile = share of stored daily values below the latest (ties count half).</div>
+      <div id="statsTable"></div>
+    </div>
+    <div class="panel">
+      <h2>Data table <button class="chip" id="tblBtn">Show</button></h2>
+      <div class="sub">Latest 250 rows in the selected period, newest first.</div>
+      <div id="dataTable" class="hidden"></div>
+    </div>
+    <p class="note" id="srcNote"></p>
+  </main>
+</div>
+
+<div id="compare" class="hidden">
+  <main>
+    <div class="panel">
+      <div class="bar" style="padding:0 0 6px">
+        <span class="lbl">Metric</span>
+        <div class="seg" id="cmpMetric"><button data-m="pe" class="on">P/E</button><button data-m="pb">P/B</button></div>
+        <span class="lbl">Show as</span>
+        <select id="cmpNorm" style="min-width:260px">
+          <option value="raw">Raw values</option>
+          <option value="avg" selected>% of own period average (100 = average)</option>
+          <option value="z">Z-score vs own period (SDs from average)</option>
+          <option value="pct">Percentile vs own full history (0-100)</option>
+          <option value="ratio">Ratio: first ÷ second (pick exactly 2)</option>
+        </select>
+      </div>
+      <div class="sub">Pick up to 3 indices for the clearest chart (8 maximum). Normalised views make indices with different typical levels comparable.</div>
+      <div class="checks" id="cmpChecks"></div>
+    </div>
+    <div class="panel">
+      <h2 id="cmpTitle">Comparison</h2><div class="sub" id="cmpSub"></div>
+      <div class="chart" id="cmpChart" style="height:420px"></div>
+      <div id="cmpTable"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+var BOOT = null, CACHE = {}, STATE = { view: 'single', years: 5, bands: 1, index: null, metric: 'pe', cmp: ['Nifty 50', 'Nifty Midcap 150'] };
+var SERIES_COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+var ZONE_COLORS = { 'Historically cheap': 'var(--cheap)', 'Below historical average': 'var(--below)', 'Around historical average': 'var(--around)', 'Above historical average': 'var(--above)', 'Historically expensive': 'var(--exp)' };
+
+google.charts.load('current', { packages: ['corechart'] });
+google.charts.setOnLoadCallback(function () {
+  fetch('data/summary.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('summary.json not found (HTTP ' + r.status + '). Run the tracker once.'); return r.json(); })
+    .then(function (j) { BOOT = j; init(); }).catch(showErr);
+});
+
+function showErr(e) { document.getElementById('loading').textContent = 'Error: ' + (e && e.message || e); }
+function $(id) { return document.getElementById(id); }
+function fmt(x, d) { return x === null || x === undefined || x === '' || isNaN(x) ? '—' : Number(x).toFixed(d === undefined ? 2 : d); }
+function sgn(x) { return x === '' || x == null || isNaN(x) ? '—' : (x > 0 ? '+' : '') + Number(x).toFixed(1) + '%'; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toDate(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addYears(iso, n) { return (+iso.slice(0, 4) + n) + iso.slice(4); }
+
+function init() {
+  var latestAll = BOOT.indices.map(function (i) { return i.pe ? i.pe.latestDate : ''; }).sort().pop() || '—';
+  $('meta').textContent = 'Latest data: ' + latestAll + ' · Page updated ' + BOOT.generated_ist + ' IST';
+  if (BOOT.alerts.length) { var a = $('alerts'); a.style.display = 'block'; a.innerHTML = '<b>Alerts on latest data:</b> ' + BOOT.alerts.map(function (x) { return esc(x.index + ': ' + x.text + ' (' + x.date + ')'); }).join(' · '); }
+  var sel = $('indexSel'), groups = {};
+  BOOT.indices.forEach(function (ix) { (groups[ix.exchange + ' · ' + ix.category] = groups[ix.exchange + ' · ' + ix.category] || []).push(ix); });
+  Object.keys(groups).forEach(function (g) {
+    var og = document.createElement('optgroup'); og.label = g;
+    groups[g].forEach(function (ix) { var o = document.createElement('option'); o.value = ix.name; o.textContent = ix.name + (ix.pe || ix.pb ? '' : '  (no data yet)'); og.appendChild(o); });
+    sel.appendChild(og);
+  });
+  STATE.index = BOOT.indices.length ? BOOT.indices[0].name : null;
+  sel.value = STATE.index;
+  sel.onchange = function () { STATE.index = sel.value; renderSingle(); };
+  var q = $('quick');
+  BOOT.indices.filter(function (i) { return i.button; }).forEach(function (ix) {
+    var b = document.createElement('button'); b.className = 'chip'; b.textContent = ix.name; b.dataset.n = ix.name;
+    b.onclick = function () { STATE.index = ix.name; sel.value = ix.name; renderSingle(); };
+    q.appendChild(b); q.appendChild(document.createTextNode(' '));
+  });
+  segment('periodSeg', 'p', function (v) { STATE.years = +v; rerender(); });
+  segment('bandSeg', 'b', function (v) { STATE.bands = +v; rerender(); });
+  segment('viewSeg', 'v', function (v) { STATE.view = v; $('single').classList.toggle('hidden', v !== 'single'); $('compare').classList.toggle('hidden', v !== 'compare'); rerender(); });
+  segment('cmpMetric', 'm', function (v) { STATE.metric = v; renderCompare(); });
+  $('cmpNorm').onchange = renderCompare;
+  $('tblBtn').onclick = function () { var t = $('dataTable'); t.classList.toggle('hidden'); this.textContent = t.classList.contains('hidden') ? 'Show' : 'Hide'; };
+  var cc = $('cmpChecks');
+  BOOT.indices.forEach(function (ix) {
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="checkbox" value="' + esc(ix.name) + '"' + (STATE.cmp.indexOf(ix.name) >= 0 ? ' checked' : '') + '> ' + esc(ix.name);
+    l.querySelector('input').onchange = function () {
+      var picked = Array.prototype.slice.call(cc.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+      if (picked.length > 8) { this.checked = false; return; }
+      // keep existing order so colours follow the index, not its rank
+      STATE.cmp = STATE.cmp.filter(function (n) { return picked.indexOf(n) >= 0; }).concat(picked.filter(function (n) { return STATE.cmp.indexOf(n) < 0; }));
+      renderCompare();
+    };
+    cc.appendChild(l);
+  });
+  window.addEventListener('resize', function () { clearTimeout(window._rt); window._rt = setTimeout(rerender, 200); });
+  renderSingle();
+}
+
+function segment(id, key, cb) {
+  var el = $(id);
+  el.querySelectorAll('button').forEach(function (b) {
+    b.onclick = function () { el.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); cb(b.dataset[key]); };
+  });
+}
+function rerender() { if (STATE.view === 'single') renderSingle(); else renderCompare(); }
+
+function load(name, cb) {
+  if (CACHE[name]) return cb(CACHE[name]);
+  var ix = BOOT.indices.filter(function (i) { return i.name === name; })[0];
+  fetch('data/series/' + ix.slug + '.json?t=' + BOOT.generated_ist).then(function (r) { return r.json(); })
+    .then(function (j) { CACHE[name] = j; cb(j); }).catch(showErr);
+}
+
+/* ---------- maths ---------- */
+function stats(vals) {
+  var v = vals.filter(function (x) { return x !== null; });
+  if (!v.length) return null;
+  var m = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+  var sd = Math.sqrt(v.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / Math.max(1, v.length - 1));
+  return { mean: m, sd: sd, n: v.length, min: Math.min.apply(null, v), max: Math.max.apply(null, v) };
+}
+function pctRank(sorted, x) { // mid-rank percentile via binary search
+  var lo = 0, hi = sorted.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (sorted[mid] < x) lo = mid + 1; else hi = mid; }
+  var below = lo, eq = 0; while (lo + eq < sorted.length && sorted[lo + eq] === x) eq++;
+  return (below + eq / 2) / sorted.length * 100;
+}
+function windowIdx(s) {
+  if (!s.d.length) return 0;
+  if (!STATE.years) return 0;
+  var start = addYears(s.d[s.d.length - 1], -STATE.years);
+  for (var i = 0; i < s.d.length; i++) if (s.d[i] > start) return i;
+  return s.d.length;
+}
+function zoneOf(p) {
+  var z = BOOT.zones; if (p === '' || p === null || isNaN(p)) return '';
+  return p <= z[0] ? 'Historically cheap' : p <= z[1] ? 'Below historical average' : p <= z[2] ? 'Around historical average' : p <= z[3] ? 'Above historical average' : 'Historically expensive';
+}
+function zoneHtml(z) { return z ? '<span class="zone" style="background:' + (ZONE_COLORS[z] || '#888') + '">' + esc(z) + '</span>' : '<span class="note">No zone</span>'; }
+
+/* ---------- single index ---------- */
+function renderSingle() {
+  if (!STATE.index) { $('loading').textContent = 'No enabled indices. Add rows in the Indices sheet.'; return; }
+  document.querySelectorAll('#quick .chip').forEach(function (b) { b.classList.toggle('on', b.dataset.n === STATE.index); });
+  $('loading').style.display = 'block'; $('loading').textContent = 'Loading ' + STATE.index + '…';
+  load(STATE.index, function (s) {
+    $('loading').style.display = 'none';
+    var ix = BOOT.indices.filter(function (i) { return i.name === STATE.index; })[0];
+    renderCards(ix, s);
+    var i0 = windowIdx(s);
+    drawMetric('pe', 'P/E', s, i0, '#257de0', 'peChart', 'peTitle', 'peSub', ix);
+    drawMetric('pb', 'P/B', s, i0, '#6a4ce2', 'pbChart', 'pbTitle', 'pbSub', ix);
+    drawCombo(s, i0);
+    renderStatsTable(ix);
+    renderDataTable(s, i0);
+    var types = s.src.map(function (id) { return id + (/^MANUAL_OTHER/.test(id) ? ' (third-party)' : /^MANUAL/.test(id) ? ' (official, manual import)' : ' (official)'); });
+    $('srcNote').innerHTML = 'Sources for ' + esc(STATE.index) + ': ' + (types.length ? esc(types.join(', ')) : 'none yet') +
+      '. Gaps are left blank; nothing is estimated.' + (ix && ix.exchange === 'NSE' ? ' NSE index P/E uses consolidated earnings from ' + BOOT.methodChange + ' (standalone before); the dashed vertical line marks the change.' : '') +
+      (ix && ix.notes ? ' Note: ' + esc(ix.notes) : '');
+  });
+}
+
+function renderCards(ix, s) {
+  var card = function (label, st, key) {
+    if (!st || st.latest == null) return '<div class="card"><h3>' + label + '</h3><div class="big">—</div><div class="note">No ' + label + ' data stored yet' + (ix && ix.exchange === 'BSE' ? '. BSE indices need a CSV import (put it in the imports folder on your PC).' : '. Run the history load on your PC.') + '</div></div>';
+    var since = st.pctSince != null ? '<span>Percentile since ' + BOOT.methodChange + '</span><span>' + fmt(st.pctSince, 1) + '</span>' : '';
+    return '<div class="card"><h3>' + label + ' · ' + esc(st.latestDate) + '</h3><div class="big">' + fmt(st.latest) + '</div>' + zoneHtml(st.zone) +
+      '<div class="kv"><span>Percentile (all history)</span><span>' + fmt(st.pct, 1) + '</span>' + since +
+      '<span>Historical average</span><span>' + fmt(st.mean) + ' (' + sgn(st.distMean) + ')</span>' +
+      '<span>5-year average</span><span>' + (st.avg5 == null ? 'Insufficient history' : fmt(st.avg5) + ' (' + sgn(st.dist5) + ')') + '</span>' +
+      '<span>10-year average</span><span>' + (st.avg10 == null ? 'Insufficient history' : fmt(st.avg10) + ' (' + sgn(st.dist10) + ')') + '</span>' +
+      '<span>52-week range</span><span>' + fmt(st.low52) + ' – ' + fmt(st.high52) + '</span>' +
+      '<span>History from</span><span>' + esc(st.from) + '</span></div></div>';
+  };
+  var last = s.d.length ? s.d[s.d.length - 1] : '—';
+  var close = null; for (var i = s.c.length - 1; i >= 0; i--) if (s.c[i] !== null) { close = s.c[i]; break; }
+  var head = '<div class="card"><h3>Selected index</h3><div class="big" style="font-size:22px">' + esc(STATE.index) + '</div>' +
+    '<div class="kv"><span>Exchange · category</span><span>' + esc(ix ? ix.exchange + ' · ' + ix.category : '') + '</span>' +
+    '<span>Latest data date</span><span>' + esc(last) + '</span><span>Latest close</span><span>' + fmt(close) + '</span>' +
+    '<span>Rows stored</span><span>' + s.d.length + '</span>' +
+    '<span>Days since update</span><span>' + esc(ix && ix.pe ? ix.pe.daysOld : '—') + '</span>' +
+    '<span>Missing days vs Nifty 50 (1Y)</span><span>' + esc(ix && ix.missing != null ? ix.missing : '—') + '</span></div></div>';
+  $('cards').innerHTML = head + card('P/E', ix && ix.pe, 'pe') + card('P/B', ix && ix.pb, 'pb');
+}
+
+function drawMetric(key, label, s, i0, color, el, titleEl, subEl, ix) {
+  var d = s.d.slice(i0), v = s[key].slice(i0);
+  var st = stats(v);
+  $(titleEl).textContent = label + ' · ' + STATE.index;
+  if (!st) { $(subEl).textContent = 'No ' + label + ' values in this period.'; $(el).innerHTML = ''; return; }
+  var lastIdx = -1; for (var i = v.length - 1; i >= 0; i--) if (v[i] !== null) { lastIdx = i; break; }
+  var latest = v[lastIdx];
+  var all = s[key].filter(function (x) { return x !== null; }).sort(function (a, b) { return a - b; });
+  var pPeriod = pctRank(v.filter(function (x) { return x !== null; }).sort(function (a, b) { return a - b; }), latest);
+  $(subEl).innerHTML = 'Period ' + esc(d[0]) + ' to ' + esc(d[d.length - 1]) + ' · average ' + fmt(st.mean) + ' · SD ' + fmt(st.sd) + ' · range ' + fmt(st.min) + '–' + fmt(st.max) +
+    ' · latest ' + fmt(latest) + ' is at the ' + fmt(pPeriod, 0) + 'th percentile of this period (' + fmt(pctRank(all, latest), 0) + 'th of all history) · ' + st.n + ' observations';
+  var dt = new google.visualization.DataTable();
+  dt.addColumn('date', 'Date');
+  var showMethod = ix && ix.exchange === 'NSE' && key === 'pe' && d[0] < BOOT.methodChange && d[d.length - 1] >= BOOT.methodChange;
+  if (showMethod) dt.addColumn({ type: 'string', role: 'annotation' });
+  dt.addColumn('number', label);
+  dt.addColumn('number', 'Period average');
+  var b = STATE.bands;
+  if (b >= 1) { dt.addColumn('number', '+1 SD'); dt.addColumn('number', '-1 SD'); }
+  if (b >= 2) { dt.addColumn('number', '+2 SD'); dt.addColumn('number', '-2 SD'); }
+  dt.addColumn('number', 'Latest (' + fmt(latest) + ')');
+  var rows = [], methodDone = false;
+  for (var k = 0; k < d.length; k++) {
+    var r = [toDate(d[k])];
+    if (showMethod) { var mark = !methodDone && d[k] >= BOOT.methodChange; if (mark) methodDone = true; r.push(mark ? 'P/E method change' : null); }
+    r.push(v[k], st.mean);
+    if (b >= 1) r.push(st.mean + st.sd, st.mean - st.sd);
+    if (b >= 2) r.push(st.mean + 2 * st.sd, st.mean - 2 * st.sd);
+    r.push(latest);
+    rows.push(r);
+  }
+  dt.addRows(rows);
+  var series = { 0: { color: color, lineWidth: 2 }, 1: { color: '#3c4043', lineWidth: 1.5, lineDashStyle: [6, 4] } };
+  var n = 2;
+  if (b >= 1) { series[n++] = { color: '#9aa1a9', lineWidth: 1, lineDashStyle: [3, 3] }; series[n++] = { color: '#9aa1a9', lineWidth: 1, lineDashStyle: [3, 3] }; }
+  if (b >= 2) { series[n++] = { color: '#c3c8ce', lineWidth: 1, lineDashStyle: [2, 4] }; series[n++] = { color: '#c3c8ce', lineWidth: 1, lineDashStyle: [2, 4] }; }
+  series[n] = { color: color, lineWidth: 1, lineDashStyle: [1, 3], visibleInLegend: true };
+  var chart = new google.visualization.LineChart($(el));
+  var df = new google.visualization.DateFormat({ pattern: 'dd MMM yyyy' }); df.format(dt, 0);
+  chart.draw(dt, {
+    legend: { position: 'top', textStyle: { color: '#666', fontSize: 12 } },
+    chartArea: { left: 56, right: 16, top: 36, bottom: 40 },
+    hAxis: { format: STATE.years && STATE.years <= 1 ? 'MMM yy' : 'yyyy', gridlines: { color: 'transparent' }, textStyle: { color: '#666' } },
+    vAxis: { gridlines: { color: '#eef0f2' }, textStyle: { color: '#666' }, baselineColor: '#ddd' },
+    series: series, interpolateNulls: false, focusTarget: 'category', crosshair: { trigger: 'focus', orientation: 'vertical', color: '#bbb' },
+    annotations: { style: 'line', stem: { color: '#888' }, textStyle: { color: '#333', fontSize: 11 } },
+    explorer: { actions: ['dragToZoom', 'rightClickToReset'], axis: 'horizontal', keepInBounds: true },
+    fontName: 'system-ui'
+  });
+}
+
+function drawCombo(s, i0) {
+  var d = s.d.slice(i0), pe = s.pe.slice(i0), pb = s.pb.slice(i0);
+  var a = stats(pe), b = stats(pb);
+  if (!a && !b) { $('comboChart').innerHTML = '<p class="note">No data in this period.</p>'; return; }
+  var dt = new google.visualization.DataTable();
+  dt.addColumn('date', 'Date'); dt.addColumn('number', 'P/E (100 = period avg)'); dt.addColumn('number', 'P/B (100 = period avg)'); dt.addColumn('number', 'Period average');
+  dt.addRows(d.map(function (x, i) {
+    return [toDate(x), a && pe[i] !== null ? pe[i] / a.mean * 100 : null, b && pb[i] !== null ? pb[i] / b.mean * 100 : null, 100];
+  }));
+  new google.visualization.NumberFormat({ fractionDigits: 1 }).format(dt, 1); new google.visualization.NumberFormat({ fractionDigits: 1 }).format(dt, 2);
+  new google.visualization.LineChart($('comboChart')).draw(dt, {
+    legend: { position: 'top', textStyle: { color: '#666', fontSize: 12 } }, chartArea: { left: 56, right: 16, top: 36, bottom: 40 },
+    hAxis: { format: 'yyyy', gridlines: { color: 'transparent' } }, vAxis: { gridlines: { color: '#eef0f2' } },
+    series: { 0: { color: '#257de0', lineWidth: 2 }, 1: { color: '#f47230', lineWidth: 2 }, 2: { color: '#3c4043', lineWidth: 1, lineDashStyle: [6, 4] } },
+    focusTarget: 'category', crosshair: { trigger: 'focus', orientation: 'vertical', color: '#bbb' }
+  });
+}
+
+function renderStatsTable(ix) {
+  if (!ix || (!ix.pe && !ix.pb)) { $('statsTable').innerHTML = '<p class="note">No statistics yet.</p>'; return; }
+  var rows = [['Latest', 'latest'], ['Latest date', 'latestDate', 's'], ['Observations', 'n', 'i'], ['History from', 'from', 's'], ['Mean', 'mean'], ['Median', 'median'],
+    ['Min', 'min'], ['Min date', 'minDate', 's'], ['Max', 'max'], ['Max date', 'maxDate', 's'], ['Std deviation', 'sd'], ['Percentile', 'pct', 1],
+    ['Zone', 'zone', 's'], ['Distance from mean', 'distMean', '%'], ['5Y average', 'avg5'], ['Distance from 5Y avg', 'dist5', '%'], ['10Y average', 'avg10'], ['Distance from 10Y avg', 'dist10', '%'],
+    ['52W low', 'low52'], ['52W high', 'high52'], ['Mean since ' + BOOT.methodChange, 'meanSince'], ['Percentile since ' + BOOT.methodChange, 'pctSince', 1], ['Sources', 'sources', 's']];
+  var cell = function (st, r) {
+    if (!st) return '—'; var x = r[1] === 'sources' ? ix.sources.join(', ') : st[r[1]];
+    if (x === null || x === undefined) x = '';
+    if (r[2] === 's') return esc(x === '' ? '—' : x); if (r[2] === 'i') return esc(x); if (r[2] === '%') return sgn(x); if (r[2] === 1) return fmt(x, 1);
+    return x === '' ? (/avg/.test(r[1]) ? 'Insufficient history' : '—') : fmt(x);
+  };
+  $('statsTable').innerHTML = '<table><tr><th>Statistic</th><th>P/E</th><th>P/B</th></tr>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + cell(ix.pe, r) + '</td><td>' + cell(ix.pb, r) + '</td></tr>'; }).join('') + '</table>';
+}
+
+function renderDataTable(s, i0) {
+  var out = [];
+  for (var i = s.d.length - 1; i >= i0 && out.length < 250; i--) out.push('<tr><td>' + s.d[i] + '</td><td>' + fmt(s.c[i]) + '</td><td>' + fmt(s.pe[i]) + '</td><td>' + fmt(s.pb[i]) + '</td></tr>');
+  $('dataTable').innerHTML = '<table><tr><th>Date</th><th>Close</th><th>P/E</th><th>P/B</th></tr>' + out.join('') + '</table>';
+}
+
+/* ---------- compare ---------- */
+function renderCompare() {
+  var names = STATE.cmp.slice();
+  if (!names.length) { $('cmpChart').innerHTML = '<p class="note">Tick at least one index.</p>'; return; }
+  var pending = names.length, got = {};
+  $('cmpSub').textContent = 'Loading…';
+  names.forEach(function (n) { load(n, function (s) { got[n] = s; if (--pending === 0) drawCompare(names, got); }); });
+}
+
+function drawCompare(names, got) {
+  var key = STATE.metric, label = key === 'pe' ? 'P/E' : 'P/B', norm = $('cmpNorm').value;
+  if (norm === 'ratio' && names.length !== 2) { $('cmpChart').innerHTML = '<p class="note">Ratio view needs exactly 2 indices ticked.</p>'; $('cmpSub').textContent = ''; $('cmpTable').innerHTML = ''; return; }
+  // common date axis = union of dates in window
+  var maxD = ''; names.forEach(function (n) { var s = got[n]; if (s.d.length && s.d[s.d.length - 1] > maxD) maxD = s.d[s.d.length - 1]; });
+  var start = STATE.years ? addYears(maxD, -STATE.years) : '';
+  var maps = {}, dates = {}, summ = [];
+  names.forEach(function (n) {
+    var s = got[n], m = {}, inWin = [];
+    s.d.forEach(function (d, i) { if (d > start && s[key][i] !== null) { m[d] = s[key][i]; dates[d] = true; inWin.push(s[key][i]); } });
+    var st = stats(inWin), sortedAll = s[key].filter(function (x) { return x !== null; }).sort(function (a, b) { return a - b; });
+    maps[n] = { m: m, st: st, all: sortedAll };
+    var lastV = inWin.length ? inWin[inWin.length - 1] : null;
+    summ.push([n, lastV, st ? st.mean : null, lastV !== null && sortedAll.length ? pctRank(sortedAll, lastV) : null, st ? st.n : 0]);
+  });
+  var ds = Object.keys(dates).sort();
+  var dt = new google.visualization.DataTable(); dt.addColumn('date', 'Date');
+  var tf = function (n, v) {
+    if (v === undefined || v === null) return null; var o = maps[n];
+    if (norm === 'raw') return v;
+    if (!o.st) return null;
+    if (norm === 'avg') return v / o.st.mean * 100;
+    if (norm === 'z') return o.st.sd ? (v - o.st.mean) / o.st.sd : 0;
+    if (norm === 'pct') return pctRank(o.all, v);
+    return v;
+  };
+  var colors;
+  if (norm === 'ratio') {
+    dt.addColumn('number', names[0] + ' ÷ ' + names[1] + ' (' + label + ')'); dt.addColumn('number', 'Period average');
+    var rv = ds.map(function (d) { var a = maps[names[0]].m[d], b = maps[names[1]].m[d]; return a != null && b != null ? a / b : null; });
+    var rs = stats(rv);
+    dt.addRows(ds.map(function (d, i) { return [toDate(d), rv[i], rs ? rs.mean : null]; }));
+    colors = ['#257de0', '#3c4043'];
+    $('cmpSub').textContent = rs ? 'Relative valuation. Above the average line = ' + names[0] + ' is pricier than usual versus ' + names[1] + '. Average ' + fmt(rs.mean) + ', latest ' + fmt(rv.filter(function (x) { return x !== null; }).pop()) + '. Only dates where both indices have data are used.' : 'No overlapping dates.';
+  } else {
+    names.forEach(function (n) { dt.addColumn('number', n); });
+    dt.addRows(ds.map(function (d) { return [toDate(d)].concat(names.map(function (n) { return tf(n, maps[n].m[d]); })); }));
+    colors = names.map(function (n) { return SERIES_COLORS[BOOT.indices.map(function (i) { return i.name; }).indexOf(n) % 8]; });
+    // keep colours stable per index; resolve clashes in the 8-colour set by order of ticking
+    var used = {}; colors = colors.map(function (c, i) { if (!used[c]) { used[c] = 1; return c; } for (var j = 0; j < 8; j++) if (!used[SERIES_COLORS[j]]) { used[SERIES_COLORS[j]] = 1; return SERIES_COLORS[j]; } return c; });
+    var desc = { raw: label + ' as published.', avg: label + ' as % of each index\'s own average over the period (100 = its average).', z: 'Standard deviations above (+) or below (−) each index\'s own period average.', pct: 'Where each day\'s ' + label + ' ranks in that index\'s full stored history (0 = cheapest ever, 100 = most expensive).' }[norm];
+    $('cmpSub').textContent = desc + (names.length > 3 ? ' Tip: more than 3 lines gets hard to read.' : '');
+  }
+  $('cmpTitle').textContent = label + ' comparison' + (STATE.years ? ' · last ' + STATE.years + 'Y' : ' · max history');
+  var series = {}; colors.forEach(function (c, i) { series[i] = { color: c, lineWidth: i === colors.length - 1 && norm === 'ratio' ? 1 : 2 }; if (norm === 'ratio' && i === 1) series[i].lineDashStyle = [6, 4]; });
+  new google.visualization.LineChart($('cmpChart')).draw(dt, {
+    legend: { position: 'top', textStyle: { color: '#444', fontSize: 12 }, maxLines: 3 }, chartArea: { left: 56, right: 16, top: 50, bottom: 40 },
+    hAxis: { format: 'yyyy', gridlines: { color: 'transparent' } }, vAxis: { gridlines: { color: '#eef0f2' } }, series: series,
+    focusTarget: 'category', crosshair: { trigger: 'focus', orientation: 'vertical', color: '#bbb' },
+    explorer: { actions: ['dragToZoom', 'rightClickToReset'], axis: 'horizontal', keepInBounds: true }
+  });
+  $('cmpTable').innerHTML = '<table><tr><th>Index</th><th>Latest ' + label + '</th><th>Period average</th><th>Percentile (all history)</th><th>Zone</th><th>Observations in period</th></tr>' +
+    summ.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td><td>' + fmt(r[3], 1) + '</td><td>' + esc(zoneOf(r[3]) || '—') + '</td><td>' + r[4] + '</td></tr>'; }).join('') + '</table>';
+}
+</script>
+</body>
+</html>
