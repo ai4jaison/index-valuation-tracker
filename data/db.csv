@@ -5225,6 +5225,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty 100,26220.4,20.01,3.17,1.35,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty 100,26111.05,19.93,3.16,1.35,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty 100,25900.35,19.77,3.13,1.37,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty 100,26141,19.98,3.16,1.36,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2011-07-19,Nifty 200,,19.58,3.22,1.23,NI_PEPB,Official,OK,2026-12-09 14:33:31
 2011-07-20,Nifty 200,,19.36,3.19,1.24,NI_PEPB,Official,OK,2026-12-09 14:33:31
 2011-07-21,Nifty 200,,19.26,3.17,1.24,NI_PEPB,Official,OK,2026-12-09 14:33:31
@@ -9053,6 +9054,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty 200,14349.25,21.1,3.28,1.26,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty 200,14294.85,21.02,3.27,1.26,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty 200,14177.75,20.85,3.25,1.28,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty 200,14304.6,21.1,3.28,1.26,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 1999-01-01,Nifty 50,,11.62,2.07,1.83,NI_PEPB,Official,OK,2026-12-09 14:32:45
 1999-01-04,Nifty 50,,11.72,2.08,1.81,NI_PEPB,Official,OK,2026-12-09 14:32:45
 1999-01-05,Nifty 50,,11.84,2.11,1.79,NI_PEPB,Official,OK,2026-12-09 14:32:45
@@ -16019,6 +16021,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty 50,25390.65,20.68,3.11,1.34,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty 50,25274.85,20.59,3.1,1.35,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty 50,25078.65,20.43,3.08,1.36,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty 50,25309.9,20.65,3.11,1.35,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 1999-01-01,Nifty 500,,12.14,1.43,2.3,NI_PEPB,Official,OK,2026-12-09 14:33:41
 1999-01-04,Nifty 500,,12.26,1.45,2.27,NI_PEPB,Official,OK,2026-12-09 14:33:41
 1999-01-05,Nifty 500,,12.4,1.46,2.25,NI_PEPB,Official,OK,2026-12-09 14:33:41
@@ -22985,6 +22988,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty 500,23737.3,22.17,3.33,1.2,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty 500,23656.8,22.1,3.31,1.2,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty 500,23443.05,21.9,3.28,1.22,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty 500,23642.85,22.17,3.33,1.2,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2011-07-12,Nifty Auto,,17.91,4.36,1.72,NI_PEPB,Official,OK,2026-12-09 14:36:17
 2011-07-13,Nifty Auto,,18.17,4.43,1.7,NI_PEPB,Official,OK,2026-12-09 14:36:17
 2011-07-14,Nifty Auto,,18.1,4.44,1.7,NI_PEPB,Official,OK,2026-12-09 14:36:17
@@ -26818,6 +26822,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Auto,27983.05,30.55,4.37,1.04,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Auto,27956.05,30.52,4.37,1.04,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Auto,27725.3,30.27,4.33,1.05,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Auto,28129.65,30.78,4.39,1.04,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2003-09-15,Nifty Bank,,6.57,1.38,3.25,NI_PEPB,Official,OK,2026-12-09 14:35:23
 2003-09-16,Nifty Bank,,6.75,1.42,3.16,NI_PEPB,Official,OK,2026-12-09 14:35:23
 2003-09-17,Nifty Bank,,6.66,1.4,3.2,NI_PEPB,Official,OK,2026-12-09 14:35:23
@@ -32604,6 +32609,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Bank,63391.75,14.01,1.91,0.99,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Bank,62849.75,13.89,1.89,1,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Bank,62653.45,13.85,1.89,1,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Bank,62959.55,13.84,1.88,1,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2020-01-15,Nifty Consumer Durables,,56.85,12.31,0.37,NI_PEPB,Official,OK,2026-12-09 12:20:20
 2020-01-16,Nifty Consumer Durables,,57.16,12.38,0.37,NI_PEPB,Official,OK,2026-12-09 12:20:20
 2020-01-17,Nifty Consumer Durables,,57.58,12.47,0.37,NI_PEPB,Official,OK,2026-12-09 12:20:20
@@ -34332,6 +34338,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Consumer Durables,37374.4,57.21,9.63,0.46,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Consumer Durables,37297.85,57.09,9.61,0.46,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Consumer Durables,36622.95,56.06,9.43,0.47,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Consumer Durables,36453.5,55.76,9.38,0.47,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2005-07-01,Nifty Energy,,12.57,2.51,2.39,NI_PEPB,Official,OK,2026-12-09 14:37:33
 2005-07-04,Nifty Energy,,12.69,2.54,2.37,NI_PEPB,Official,OK,2026-12-09 14:37:33
 2005-07-05,Nifty Energy,,12.56,2.51,2.39,NI_PEPB,Official,OK,2026-12-09 14:37:33
@@ -39661,6 +39668,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Energy,36210.45,12.97,1.98,2.57,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Energy,36061.7,12.92,1.97,2.58,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Energy,35647,12.77,1.95,2.65,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Energy,36065.6,13,1.99,2.61,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 1999-09-22,Nifty FMCG,,53.98,16.88,0.89,NI_PEPB,Official,OK,2026-12-09 14:36:43
 1999-09-23,Nifty FMCG,,54.01,16.89,0.89,NI_PEPB,Official,OK,2026-12-09 14:36:43
 1999-09-24,Nifty FMCG,,54.85,17.15,0.87,NI_PEPB,Official,OK,2026-12-09 14:36:43
@@ -46444,6 +46452,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty FMCG,47714,33.51,7.92,2.42,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty FMCG,47545.2,33.39,7.89,2.43,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty FMCG,46683,32.78,7.75,2.48,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty FMCG,47206.85,33.16,7.84,2.45,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2011-09-07,Nifty Financial Services,,18.55,2.71,1.24,NI_PEPB,Official,OK,2026-12-09 14:35:43
 2011-09-08,Nifty Financial Services,,18.59,2.71,1.24,NI_PEPB,Official,OK,2026-12-09 14:35:43
 2011-09-09,Nifty Financial Services,,18.24,2.66,1.27,NI_PEPB,Official,OK,2026-12-09 14:35:43
@@ -50239,6 +50248,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Financial Services,28386.05,16.71,2.62,0.88,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Financial Services,28269.6,16.64,2.61,0.89,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Financial Services,27855.5,16.39,2.57,0.9,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Financial Services,28216,16.65,2.63,0.89,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2020-11-18,Nifty Healthcare,,36,4.57,0.73,NI_PEPB,Official,OK,2026-12-09 12:20:09
 2020-11-19,Nifty Healthcare,,35.94,4.57,0.73,NI_PEPB,Official,OK,2026-12-09 12:20:09
 2020-11-20,Nifty Healthcare,,36,4.57,0.73,NI_PEPB,Official,OK,2026-12-09 12:20:09
@@ -51755,6 +51765,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Healthcare,19170.05,51.78,6.33,0.44,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Healthcare,19242,51.97,6.36,0.44,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Healthcare,19176.8,51.8,6.34,0.44,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Healthcare,19067.25,51.54,6.25,0.44,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 1999-01-01,Nifty IT,,52.03,11.71,0.31,NI_PEPB,Official,OK,2026-12-09 14:35:54
 1999-01-04,Nifty IT,,54.07,12.17,0.3,NI_PEPB,Official,OK,2026-12-09 14:35:54
 1999-01-05,Nifty IT,,55.96,12.6,0.29,NI_PEPB,Official,OK,2026-12-09 14:35:54
@@ -58696,6 +58707,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty IT,31871.55,19.45,5.56,3.6,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty IT,31752.1,19.38,5.54,3.61,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty IT,31749.55,19.38,5.54,3.61,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty IT,32097.05,19.57,5.6,3.58,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2007-08-07,Nifty Infrastructure,,30.35,5.71,0.55,NI_PEPB,Official,OK,2026-12-09 14:37:46
 2007-08-08,Nifty Infrastructure,,30.96,5.83,0.54,NI_PEPB,Official,OK,2026-12-09 14:37:46
 2007-08-09,Nifty Infrastructure,,30.56,5.75,0.55,NI_PEPB,Official,OK,2026-12-09 14:37:46
@@ -63502,6 +63514,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Infrastructure,9168.55,21.17,2.72,1.21,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Infrastructure,9127.95,21.08,2.71,1.21,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Infrastructure,9113.15,21.04,2.7,1.25,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Infrastructure,9164.65,21.14,2.71,1.24,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2011-07-12,Nifty Metal,,13.88,2.18,0.93,NI_PEPB,Official,OK,2026-12-09 14:37:01
 2011-07-13,Nifty Metal,,14.03,2.21,0.92,NI_PEPB,Official,OK,2026-12-09 14:37:01
 2011-07-14,Nifty Metal,,14.14,2.22,0.91,NI_PEPB,Official,OK,2026-12-09 14:37:01
@@ -67335,6 +67348,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Metal,11385.4,13.47,2.42,1.59,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Metal,11313.65,13.38,2.41,1.6,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Metal,11060.25,13.08,2.35,1.64,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Metal,11298.2,13.35,2.38,1.61,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2005-07-18,Nifty Midcap 100,,18.82,3.4,1.51,NI_PEPB,Official,OK,2026-12-09 14:34:10
 2005-07-19,Nifty Midcap 100,,19.01,3.44,1.49,NI_PEPB,Official,OK,2026-12-09 14:34:10
 2005-07-20,Nifty Midcap 100,,19.13,3.46,1.49,NI_PEPB,Official,OK,2026-12-09 14:34:10
@@ -72653,6 +72667,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Midcap 100,61081.35,27.43,3.89,0.89,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Midcap 100,60947.5,27.37,3.88,0.89,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Midcap 100,60416.95,27.13,3.85,0.9,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Midcap 100,60870.75,27.52,3.91,0.88,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2016-04-01,Nifty Midcap 150,,27.45,2.25,1.26,NI_PEPB,Official,OK,2026-12-09 14:34:28
 2016-04-04,Nifty Midcap 150,,27.56,2.26,1.25,NI_PEPB,Official,OK,2026-12-09 14:34:28
 2016-04-05,Nifty Midcap 150,,27.13,2.22,1.27,NI_PEPB,Official,OK,2026-12-09 14:34:28
@@ -75316,6 +75331,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Midcap 150,22373.65,27.78,3.92,0.93,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Midcap 150,22335.9,27.73,3.92,0.93,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Midcap 150,22136.15,27.48,3.88,0.94,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Midcap 150,22297.65,27.85,3.94,0.93,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2004-01-01,Nifty Midcap 50,,,1.15,3.51,NI_PEPB,Official,PARTIAL,2026-12-09 14:33:56
 2004-01-02,Nifty Midcap 50,,,1.18,3.41,NI_PEPB,Official,PARTIAL,2026-12-09 14:33:56
 2004-01-05,Nifty Midcap 50,,,1.17,3.43,NI_PEPB,Official,PARTIAL,2026-12-09 14:33:56
@@ -81025,6 +81041,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Midcap 50,17780.7,30.14,3.86,0.85,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Midcap 50,17727.65,30.05,3.85,0.85,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Midcap 50,17566.85,29.78,3.81,0.86,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Midcap 50,17708.15,29.89,3.86,0.84,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 1999-01-01,Nifty Next 50,,12.12,1.98,1.77,NI_PEPB,Official,OK,2026-12-09 14:33:01
 1999-01-04,Nifty Next 50,,12.26,2.01,1.74,NI_PEPB,Official,OK,2026-12-09 14:33:01
 1999-01-05,Nifty Next 50,,12.41,2.03,1.72,NI_PEPB,Official,OK,2026-12-09 14:33:01
@@ -87991,6 +88008,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Next 50,71752.3,17.38,3.45,1.35,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Next 50,71583.45,17.34,3.44,1.36,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Next 50,70904.35,17.17,3.4,1.41,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Next 50,71586.4,17.34,3.44,1.4,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2007-08-30,Nifty PSU Bank,,4.28,0.72,4.35,NI_PEPB,Official,OK,2026-12-09 14:38:04
 2007-08-31,Nifty PSU Bank,,4.38,0.73,4.25,NI_PEPB,Official,OK,2026-12-09 14:38:04
 2007-09-03,Nifty PSU Bank,,4.45,0.75,4.18,NI_PEPB,Official,OK,2026-12-09 14:38:04
@@ -92781,6 +92799,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty PSU Bank,9262,7.94,1.28,2.25,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty PSU Bank,9124.3,7.82,1.26,2.28,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty PSU Bank,9117.85,7.81,1.26,2.29,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty PSU Bank,9123.75,7.81,1.26,2.29,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2005-07-01,Nifty Pharma,,30.66,7.32,1.19,NI_PEPB,Official,OK,2026-12-09 14:36:32
 2005-07-04,Nifty Pharma,,31.3,7.48,1.17,NI_PEPB,Official,OK,2026-12-09 14:36:32
 2005-07-05,Nifty Pharma,,30.9,7.38,1.18,NI_PEPB,Official,OK,2026-12-09 14:36:32
@@ -98110,6 +98129,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Pharma,31530.6,50.72,5.94,0.48,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Pharma,31700.55,50.99,5.97,0.48,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Pharma,31622.25,50.87,5.95,0.48,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Pharma,31290.4,50.4,5.84,0.48,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2016-01-05,Nifty Private Bank,,17.85,2.86,1.08,NI_PEPB,Official,OK,2026-12-09 14:38:23
 2016-01-06,Nifty Private Bank,,17.71,2.83,1.09,NI_PEPB,Official,OK,2026-12-09 14:38:23
 2016-01-07,Nifty Private Bank,,17.33,2.77,1.11,NI_PEPB,Official,OK,2026-12-09 14:38:23
@@ -100832,6 +100852,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Private Bank,31448.8,18.03,2.25,0.57,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Private Bank,31287.65,17.93,2.24,0.58,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Private Bank,31015.15,17.78,2.22,0.58,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Private Bank,31332.4,17.92,2.21,0.57,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2007-08-30,Nifty Realty,,43.98,42.21,0.06,NI_PEPB,Official,OK,2026-12-09 14:37:14
 2007-08-31,Nifty Realty,,44.6,42.81,0.06,NI_PEPB,Official,OK,2026-12-09 14:37:14
 2007-09-03,Nifty Realty,,45.22,43.41,0.06,NI_PEPB,Official,OK,2026-12-09 14:37:14
@@ -105622,6 +105643,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Realty,924.05,38.82,4.03,0.45,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Realty,916.1,38.48,4,0.45,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Realty,916.45,38.5,4,0.45,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Realty,934.55,39.26,4.08,0.45,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2011-03-30,Nifty Smallcap 100,,16.29,2.18,1,NI_PEPB,Official,OK,2026-12-09 14:35:01
 2011-03-31,Nifty Smallcap 100,,16.28,2.18,1,NI_PEPB,Official,OK,2026-12-09 14:35:01
 2011-04-01,Nifty Smallcap 100,,16.59,2.22,0.99,NI_PEPB,Official,OK,2026-12-09 14:35:01
@@ -109526,6 +109548,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Smallcap 100,19667.7,35.05,3.83,0.62,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Smallcap 100,19640.45,35,3.83,0.62,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Smallcap 100,19259.55,34.33,3.75,0.63,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Smallcap 100,19322.55,34.19,3.79,0.62,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2016-04-01,Nifty Smallcap 250,,86.86,1.35,1.2,NI_PEPB,Official,OK,2026-12-09 14:35:15
 2016-04-04,Nifty Smallcap 250,,82.83,1.36,1.19,NI_PEPB,Official,OK,2026-12-09 14:35:15
 2016-04-05,Nifty Smallcap 250,,81.38,1.34,1.21,NI_PEPB,Official,OK,2026-12-09 14:35:15
@@ -112189,6 +112212,7 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Smallcap 250,17822.85,32.17,3.44,0.74,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Smallcap 250,17794.3,32.12,3.43,0.75,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Smallcap 250,17521.5,31.63,3.38,0.76,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Smallcap 250,17626.7,31.99,3.44,0.75,NSE_DAILY,Official,OK,2027-01-01 10:20:31
 2016-04-01,Nifty Smallcap 50,,27.61,0.99,1.52,NI_PEPB,Official,OK,2026-12-09 14:34:42
 2016-04-04,Nifty Smallcap 50,,27.76,0.99,1.51,NI_PEPB,Official,OK,2026-12-09 14:34:42
 2016-04-05,Nifty Smallcap 50,,27.12,0.97,1.55,NI_PEPB,Official,OK,2026-12-09 14:34:42
@@ -114852,3 +114876,4 @@ date,index,close,pe,pb,dy,source,source_type,status,retrieved_at
 2026-12-28,Nifty Smallcap 50,10098.05,33.75,4.02,0.63,NSE_DAILY,Official,OK,2026-12-29 09:36:54
 2026-12-29,Nifty Smallcap 50,10074.45,33.67,4.01,0.64,NSE_DAILY,Official,OK,2026-12-30 10:10:18
 2026-12-30,Nifty Smallcap 50,9917.35,33.15,3.95,0.65,NSE_DAILY,Official,OK,2026-12-31 09:50:32
+2026-12-31,Nifty Smallcap 50,9979.4,33.42,3.98,0.64,NSE_DAILY,Official,OK,2027-01-01 10:20:31
